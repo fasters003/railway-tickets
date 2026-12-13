@@ -7,7 +7,7 @@ import { ITrain } from '../models/train.model';
   providedIn: 'root'
 })
 export class TrainsService {
-  private baseUrl = 'http://localhost:3000/trains';
+  private baseUrl = 'https://railway-tickets-7u5w.onrender.com/trains';
 
   constructor(private http: HttpClient) {}
 

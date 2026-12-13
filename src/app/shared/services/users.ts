@@ -7,7 +7,7 @@ import { User } from '../models/user.model';
   providedIn: 'root'
 })
 export class UsersService {
-  private baseUrl = 'http://localhost:3000/users';
+  private baseUrl = 'https://railway-tickets-7u5w.onrender.com/users';
 
   constructor(private http: HttpClient) {}
 
