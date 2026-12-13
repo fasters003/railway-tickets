@@ -1,0 +1,173 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "admin@rw.ru",
+      "password": "admin123",
+      "name": "Администратор",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "email": "ivan@mail.ru",
+      "password": "123456",
+      "name": "Иван Петров",
+      "role": "user"
+    },
+    {
+      "email": "student@mail.ru",
+      "password": "123123",
+      "name": "Студент Студентов Студентович",
+      "role": "user",
+      "id": "Xa7Mj8KTxq4"
+    },
+    {
+      "email": "andr@mail.ru",
+      "password": "123123",
+      "name": "Вершинин Андрей Александрович",
+      "role": "user",
+      "id": "O5XP8VzaVgk"
+    },
+    {
+      "email": "123@mail.ru",
+      "password": "123123",
+      "name": "Студентович Студент Студентов",
+      "role": "user",
+      "id": "47HHhfJqwTY"
+    },
+    {
+      "email": "fasters@mail.ru",
+      "password": "123123",
+      "name": "Иван Петрович Крутов",
+      "role": "user",
+      "id": "aa2bbbed-ad"
+    }
+  ],
+  "trains": [
+    {
+      "id": "101",
+      "number": "001А «Красная стрела»",
+      "from": "Москва",
+      "to": "Санкт-Петербург",
+      "departureDate": "2026-12-20",
+      "departureTime": "23:55",
+      "durationMinutes": 480,
+      "pricePlazkart": 2500,
+      "priceCoupe": 5200,
+      "seatsAvailable": 32
+    },
+    {
+      "number": "002А \"Сапсан\"",
+      "seatsAvailable": 49,
+      "from": "Нижний Новгород",
+      "to": "Москва",
+      "departureDate": "2026-12-15",
+      "departureTime": "21:30",
+      "durationMinutes": 360,
+      "pricePlazkart": 2000,
+      "priceCoupe": 4000,
+      "createdAt": "2026-12-11T10:38:40.565Z",
+      "id": "QJrOuUTrGdk"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "1",
+      "userId": 2,
+      "trainId": 101,
+      "passengerName": "Иван Петров",
+      "passport": "4510 123456",
+      "wagonType": "Coupe",
+      "finalPrice": 5200,
+      "status": "Paid"
+    },
+    {
+      "userId": "47HHhfJqwTY",
+      "trainId": "101",
+      "passengerName": "Студентович Студент Студентов",
+      "passport": "1234 434567",
+      "wagonType": "Plazkart",
+      "finalPrice": 2950,
+      "status": "Paid",
+      "createdAt": "2026-12-11T10:49:10.274Z",
+      "id": "Ymes9YuA8Og"
+    },
+    {
+      "userId": "47HHhfJqwTY",
+      "trainId": "101",
+      "passengerName": "Студентович Студент Студентов",
+      "passport": "1234 123456",
+      "wagonType": "Plazkart",
+      "finalPrice": 2500,
+      "status": "Paid",
+      "createdAt": "2026-12-11T10:49:24.888Z",
+      "id": "8YV1nwuQeTY"
+    },
+    {
+      "userId": "1",
+      "trainId": "101",
+      "passengerName": "Администратор",
+      "passport": "1234 123412",
+      "wagonType": "Plazkart",
+      "finalPrice": 2500,
+      "status": "Paid",
+      "createdAt": "2026-12-11T10:54:47.523Z",
+      "id": "TxGOCG-AbWk"
+    },
+    {
+      "userId": "O5XP8VzaVgk",
+      "trainId": "101",
+      "passengerName": "Вершинин Андрей Александрович",
+      "passport": "1234 123456",
+      "wagonType": "Plazkart",
+      "finalPrice": 2950,
+      "status": "Paid",
+      "createdAt": "2026-12-11T10:55:16.488Z",
+      "id": "11y0Zz7SNbA"
+    },
+    {
+      "userId": "O5XP8VzaVgk",
+      "trainId": "101",
+      "passengerName": "Вершинин Андрей Александрович",
+      "passport": "1234 123456",
+      "wagonType": "Plazkart",
+      "finalPrice": 2500,
+      "status": "Paid",
+      "createdAt": "2026-12-11T10:55:24.411Z",
+      "id": "Gjo25Oy8_PI"
+    },
+    {
+      "userId": "1",
+      "trainId": "101",
+      "passengerName": "Администратор",
+      "passport": "1234 123456",
+      "wagonType": "Plazkart",
+      "finalPrice": 2500,
+      "status": "Paid",
+      "createdAt": "2026-12-11T11:48:38.216Z",
+      "id": "H-PUaUrRQvY"
+    },
+    {
+      "userId": "O5XP8VzaVgk",
+      "trainId": "QJrOuUTrGdk",
+      "passengerName": "Вершинин Андрей Александрович",
+      "passport": "1234 123456",
+      "wagonType": "Plazkart",
+      "finalPrice": 2000,
+      "status": "Booked",
+      "createdAt": "2026-12-11T11:49:22.790Z",
+      "id": "awkwfLzgiK4"
+    },
+    {
+      "userId": "aa2bbbed-ad",
+      "trainId": "101",
+      "passengerName": "Иван Петрович Крутов",
+      "passport": "1234 123456",
+      "wagonType": "Plazkart",
+      "finalPrice": 2950,
+      "status": "Paid",
+      "createdAt": "2026-12-13T11:44:30.193Z",
+      "id": "a233d92d-6c"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+<div class="mb-3">
+  <a routerLink="/system/search" class="text-decoration-none">← Назад к расписанию</a>
+</div>
+
+@if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+}
+
+@if (train) {
+  <div class="row g-4">
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Детали рейса</h5>
+        </div>
+        <div class="card-body">
+          <p class="mb-1 text-muted small">Поезд</p>
+          <h6>{{ train.number }}</h6>
+
+          <p class="mb-1 mt-3 text-muted small">Маршрут</p>
+          <h6>{{ train.from }} — {{ train.to }}</h6>
+
+          <p class="mb-1 mt-3 text-muted small">Отправление</p>
+          <p class="mb-2 fw-semibold">{{ train.departureDate }} в {{ train.departureTime }}</p>
+
+          <p class="mb-1 text-muted small">Время в пути</p>
+          <p class="mb-0">{{ train.durationMinutes | duration }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-white">
+          <h5 class="mb-0">Оформление билета</h5>
+        </div>
+        <div class="card-body">
+          <form #bookingForm="ngForm" (ngSubmit)="onBook(bookingForm)">
+            <div class="mb-3">
+              <label class="form-label">ФИО пассажира *</label>
+              <input
+                type="text"
+                class="form-control"
+                name="passengerName"
+                [(ngModel)]="passengerName"
+                required
+                minlength="3"
+                #nameCtrl="ngModel"
+                [class.is-invalid]="nameCtrl.invalid && nameCtrl.touched"
+              />
+              @if (nameCtrl.invalid && nameCtrl.touched) {
+                <div class="invalid-feedback">Укажите корректное ФИО пассажира (минимум 3 символа).</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Серия и номер паспорта *</label>
+              <input
+                type="text"
+                class="form-control"
+                name="passport"
+                [(ngModel)]="passport"
+                required
+                pattern="^[0-9]{4}\s?[0-9]{6}$"
+                placeholder="4510 123456"
+                #passCtrl="ngModel"
+                [class.is-invalid]="passCtrl.invalid && passCtrl.touched"
+              />
+              @if (passCtrl.invalid && passCtrl.touched) {
+                <div class="invalid-feedback">Введите 10 цифр паспорта (например: 4510 123456).</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Тип вагона</label>
+              <select class="form-select" name="wagonType" [(ngModel)]="selectedWagon">
+                <option [ngValue]="WagonType.Plazkart">Плацкарт (базовый тариф)</option>
+                <option [ngValue]="WagonType.Coupe">Купе (повышенный комфорт)</option>
+                <option [ngValue]="WagonType.SV">СВ (люкс)</option>
+              </select>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-6">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="baggage" name="hasBaggage" [(ngModel)]="hasBaggage" />
+                  <label class="form-check-label" for="baggage">Доп. багаж (+450 ₽)</label>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="child" name="isChild" [(ngModel)]="isChild" />
+                  <label class="form-check-label" for="child">Детский (-50%)</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-check form-switch mb-4">
+              <input class="form-check-input" type="checkbox" id="payNow" name="payNow" [(ngModel)]="payNow" />
+              <label class="form-check-label" for="payNow">
+                Оплатить сразу онлайн (иначе — предварительная бронь)
+              </label>
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center border-top pt-3">
+              <div>
+                <span class="text-muted small d-block">Итого к оплате:</span>
+                <span class="fs-4 fw-bold text-primary">{{ totalPrice }} ₽</span>
+              </div>
+              <button type="submit" class="btn btn-success btn-lg" [disabled]="bookingForm.invalid || isSubmitting">
+                {{ payNow ? 'Купить билет' : 'Забронировать' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+}

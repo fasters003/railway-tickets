@@ -1,0 +1,44 @@
+<header class="navbar navbar-dark bg-primary shadow-sm px-2 px-sm-3 py-2">
+  <div class="container-fluid flex-wrap gap-2">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2 me-auto" routerLink="/system/search">
+      <span>🚆 РЖД-Билеты</span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2 gap-sm-3">
+      <!-- Встроенный пайп date (ЛР №6_2) -->
+      <span class="text-white-50 small d-none d-md-inline">
+        Сегодня: {{ date | date: 'dd.MM.yyyy' }}
+      </span>
+
+      <!-- Кастомная директива rwDropdown (ЛР №6_2) -->
+      <div class="dropdown position-relative" rwDropdown>
+        <button
+          class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center gap-1"
+          type="button"
+        >
+          <span>
+            <span class="d-none d-sm-inline">Здравствуйте, </span>{{ user?.name || 'Гость' }}
+          </span>
+          @if (user?.role === 'admin') {
+            <span class="badge bg-warning text-dark">Admin</span>
+          }
+        </button>
+
+        <ul class="dropdown-menu dropdown-menu-end end-0 mt-1" style="cursor: pointer;">
+          <li>
+            <a class="dropdown-item" routerLink="/system/my-tickets">Мои билеты</a>
+          </li>
+          @if (user?.role === 'admin') {
+            <li>
+              <a class="dropdown-item" routerLink="/system/admin">Админ-панель</a>
+            </li>
+          }
+          <li><hr class="dropdown-divider" /></li>
+          <li>
+            <a class="dropdown-item text-danger" (click)="onLogout()">Выйти</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,42 @@
+<aside class="bg-white border-end h-100 p-3 shadow-sm">
+  <div class="text-uppercase text-muted small fw-bold mb-3 px-2 d-none d-md-block">
+    Навигация
+  </div>
+
+  <ul class="nav nav-pills flex-row flex-md-column gap-1">
+    <li class="nav-item">
+      <a
+        class="nav-link d-flex align-items-center gap-2"
+        routerLink="/system/search"
+        routerLinkActive="active"
+      >
+        <span>🔍</span>
+        <span>Расписание поездов</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a
+        class="nav-link d-flex align-items-center gap-2"
+        routerLink="/system/my-tickets"
+        routerLinkActive="active"
+      >
+        <span>🎫</span>
+        <span>Мои билеты</span>
+      </a>
+    </li>
+
+    @if (isAdmin) {
+      <li class="nav-item">
+        <a
+          class="nav-link d-flex align-items-center gap-2"
+          routerLink="/system/admin"
+          routerLinkActive="active"
+        >
+          <span>⚙️</span>
+          <span>Админ-панель</span>
+        </a>
+      </li>
+    }
+  </ul>
+</aside>

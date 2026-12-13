@@ -1,0 +1,62 @@
+<h3 class="mb-3">Мои билеты и бронирования</h3>
+
+@if (errorMessage) {
+  <div class="alert alert-danger">{{ errorMessage }}</div>
+}
+
+@if (successMessage) {
+  <div class="alert alert-success">{{ successMessage }}</div>
+}
+
+@if (tickets.length === 0) {
+  <div class="alert alert-info">У вас пока нет оформленных билетов. Перейдите в «Расписание поездов», чтобы выбрать рейс.</div>
+} @else {
+  <div class="row g-3">
+    @for (ticket of tickets; track ticket.id) {
+      <div class="col-12 col-xl-6">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-header bg-white d-flex justify-content-between align-items-center">
+            <span class="fw-bold">Билет №{{ ticket.id }}</span>
+            @if (ticket.status === TicketStatus.Paid) {
+              <span class="badge bg-success">Оплачен</span>
+            } @else {
+              <span class="badge bg-warning text-dark">Забронирован</span>
+            }
+          </div>
+
+          <div class="card-body">
+            <p class="text-primary fw-semibold mb-2">{{ getTrainInfo(ticket.trainId) }}</p>
+
+            @if (editingTicketId === ticket.id) {
+              <div class="mb-2">
+                <label class="form-label small">ФИО пассажира</label>
+                <input type="text" class="form-control form-control-sm" [(ngModel)]="editPassengerName" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label small">Паспорт</label>
+                <input type="text" class="form-control form-control-sm" [(ngModel)]="editPassport" />
+              </div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-primary" (click)="saveEdit(ticket)">Сохранить</button>
+                <button class="btn btn-sm btn-outline-secondary" (click)="editingTicketId = null">Отмена</button>
+              </div>
+            } @else {
+              <div class="small mb-1"><strong>Пассажир:</strong> {{ ticket.passengerName }}</div>
+              <div class="small mb-1"><strong>Паспорт:</strong> {{ ticket.passport }}</div>
+              <div class="small mb-1"><strong>Вагон:</strong> {{ ticket.wagonType }}</div>
+              <div class="small mb-3"><strong>Стоимость:</strong> {{ ticket.finalPrice }} ₽</div>
+
+              <div class="d-flex flex-wrap gap-2">
+                @if (ticket.status === TicketStatus.Booked) {
+                  <button class="btn btn-sm btn-success" (click)="payTicket(ticket)">Оплатить</button>
+                }
+                <button class="btn btn-sm btn-outline-primary" (click)="startEdit(ticket)">Изменить данные</button>
+                <button class="btn btn-sm btn-outline-danger" (click)="cancelTicket(ticket)">Сдать билет</button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

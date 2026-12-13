@@ -1,0 +1,110 @@
+<p class="text-center text-muted mb-4">Регистрация нового пассажира</p>
+
+@if (serverError) {
+  <div class="alert alert-danger py-2">{{ serverError }}</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="reg-email" class="form-label">Email</label>
+    <input
+      type="email"
+      id="reg-email"
+      class="form-control"
+      placeholder="example@mail.ru"
+      formControlName="email"
+      [class.is-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+    />
+    @if (form.get('email')?.invalid && form.get('email')?.touched) {
+      <div class="invalid-feedback">
+        @if (form.get('email')?.errors?.['required']) {
+          <span>Email обязателен для заполнения.</span>
+        }
+        @if (form.get('email')?.errors?.['email']) {
+          <span>Введите корректный email.</span>
+        }
+        @if (form.get('email')?.errors?.['forbiddenEmail']) {
+          <span>Этот email уже занят.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="reg-password" class="form-label">Пароль</label>
+    <input
+      type="password"
+      id="reg-password"
+      class="form-control"
+      placeholder="Минимум 6 символов"
+      formControlName="password"
+      [class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+    />
+    @if (form.get('password')?.invalid && form.get('password')?.touched) {
+      <div class="invalid-feedback">
+        @if (form.get('password')?.errors?.['required']) {
+          <span>Введите пароль.</span>
+        }
+        @if (form.get('password')?.errors?.['minlength']) {
+          <span>Минимальная длина пароля — 6 символов.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="reg-confirm-password" class="form-label">Повторите пароль</label>
+    <input
+      type="password"
+      id="reg-confirm-password"
+      class="form-control"
+      placeholder="Введите пароль ещё раз"
+      formControlName="confirmPassword"
+      [class.is-invalid]="
+        (form.get('confirmPassword')?.invalid || form.errors?.['passwordsMismatch']) &&
+        form.get('confirmPassword')?.touched
+      "
+    />
+    @if (form.get('confirmPassword')?.touched) {
+      <div class="invalid-feedback">
+        @if (form.get('confirmPassword')?.errors?.['required']) {
+          <span>Подтвердите пароль.</span>
+        } @else if (form.errors?.['passwordsMismatch']) {
+          <span>Пароли не совпадают.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="reg-name" class="form-label">ФИО пассажира</label>
+    <input
+      type="text"
+      id="reg-name"
+      class="form-control"
+      placeholder="Иванов Иван Иванович"
+      formControlName="name"
+      [class.is-invalid]="form.get('name')?.invalid && form.get('name')?.touched"
+    />
+    @if (form.get('name')?.invalid && form.get('name')?.touched) {
+      <div class="invalid-feedback">
+        Имя не может быть пустым.
+      </div>
+    }
+  </div>
+
+  <div class="form-check mb-3">
+    <input class="form-check-input" type="checkbox" id="agree" formControlName="agree" />
+    <label class="form-check-label small" for="agree">
+      Согласен с правилами перевозки пассажиров и обработки данных
+    </label>
+  </div>
+
+  <button type="submit" class="btn btn-success w-100 mb-3" [disabled]="form.invalid || form.pending">
+    Зарегистрироваться
+  </button>
+
+  <p class="text-center text-muted mb-0">
+    Уже есть аккаунт? <a routerLink="/login" class="text-decoration-none">Войти</a>
+  </p>
+</form>

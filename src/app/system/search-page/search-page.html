@@ -1,0 +1,108 @@
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h3 class="mb-0">Расписание поездов</h3>
+  @if (filteredTrains.length > 0) {
+    <span class="badge bg-info text-dark">
+      Среднее время в пути: {{ avgDuration | duration }}
+    </span>
+  }
+</div>
+
+<!-- Форма поиска -->
+<div class="card shadow-sm border-0 mb-4">
+  <div class="card-body">
+    <form class="row g-3 align-items-end" (ngSubmit)="applyFilter()">
+      <div class="col-12 col-sm-6 col-lg-3">
+        <label class="form-label small text-muted">Откуда</label>
+        <input
+          type="text"
+          class="form-control"
+          name="from"
+          [(ngModel)]="filterFrom"
+          placeholder="Например: Москва"
+        />
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <label class="form-label small text-muted">Куда</label>
+        <input
+          type="text"
+          class="form-control"
+          name="to"
+          [(ngModel)]="filterTo"
+          placeholder="Санкт-Петербург"
+        />
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3">
+        <label class="form-label small text-muted">Дата отправления</label>
+        <input
+          type="date"
+          class="form-control"
+          name="date"
+          [(ngModel)]="filterDate"
+          [min]="minDate"
+        />
+      </div>
+      <div class="col-12 col-sm-6 col-lg-3 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">Найти</button>
+        <button type="button" class="btn btn-outline-secondary" (click)="resetFilter()">Сброс</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Вывод ошибки сервера -->
+@if (errorMessage) {
+  <div class="alert alert-danger d-flex justify-content-between align-items-center">
+    <span>{{ errorMessage }}</span>
+    <button class="btn btn-sm btn-outline-danger" (click)="loadTrains()">Повторить</button>
+  </div>
+}
+
+@if (isLoading) {
+  <div class="text-center py-5 text-muted">Загрузка расписания...</div>
+} @else if (filteredTrains.length === 0 && !errorMessage) {
+  <div class="alert alert-warning">По вашему запросу рейсов не найдено.</div>
+} @else {
+  <!-- Адаптивные карточки поездов -->
+  <div class="row g-3">
+    @for (train of filteredTrains; track train.id) {
+      <div class="col-12">
+        <div class="card shadow-sm border-0">
+          <div class="card-body">
+            <div class="row align-items-center g-3">
+              <div class="col-12 col-md-4">
+                <span class="badge bg-secondary mb-1">Поезд № {{ train.number }}</span>
+                <h5 class="mb-1">{{ train.from }} → {{ train.to }}</h5>
+                <div class="text-muted small">
+                  Отправление: <strong>{{ train.departureDate }} в {{ train.departureTime }}</strong>
+                </div>
+              </div>
+
+              <div class="col-6 col-md-3">
+                <div class="text-muted small">В пути</div>
+                <div class="fw-semibold">{{ train.durationMinutes | duration }}</div>
+                <div class="small mt-1" [class.text-success]="train.seatsAvailable > 0" [class.text-danger]="train.seatsAvailable === 0">
+                  Свободных мест: {{ train.seatsAvailable }}
+                </div>
+              </div>
+
+              <div class="col-6 col-md-3">
+                <div class="small">Плацкарт: <strong>{{ train.pricePlazkart }} ₽</strong></div>
+                <div class="small">Купе: <strong>{{ train.priceCoupe }} ₽</strong></div>
+              </div>
+
+              <div class="col-12 col-md-2 text-md-end">
+                @if (train.seatsAvailable > 0) {
+                  <a [routerLink]="['/system', 'booking', train.id]" class="btn btn-success w-100">
+                    Выбрать
+                  </a>
+                } @else {
+                  <button class="btn btn-secondary w-100" disabled>Мест нет</button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,64 @@
+<p class="text-center text-muted mb-4">Войдите в аккаунт для поиска и покупки билетов</p>
+
+@if (message.text) {
+  <div class="alert alert-{{ message.type }} py-2" role="alert">
+    {{ message.text }}
+  </div>
+}
+
+<form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <div class="mb-3">
+    <label for="email" class="form-label">Email</label>
+    <input
+      type="email"
+      id="email"
+      class="form-control"
+      placeholder="Введите ваш email"
+      formControlName="email"
+      [class.is-invalid]="form.get('email')?.invalid && form.get('email')?.touched"
+    />
+    @if (form.get('email')?.invalid && form.get('email')?.touched) {
+      <div class="invalid-feedback">
+        @if (form.get('email')?.errors?.['required']) {
+          <span>Email не может быть пустым.</span>
+        }
+        @if (form.get('email')?.errors?.['email']) {
+          <span>Введите корректный email.</span>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label for="password" class="form-label">Пароль</label>
+    <input
+      type="password"
+      id="password"
+      class="form-control"
+      placeholder="Введите пароль"
+      formControlName="password"
+      [class.is-invalid]="form.get('password')?.invalid && form.get('password')?.touched"
+    />
+    @if (form.get('password')?.invalid && form.get('password')?.touched) {
+      <div class="invalid-feedback">
+        @if (form.get('password')?.errors?.['required']) {
+          <span>Пароль не может быть пустым.</span>
+        }
+        @if (form.get('password')?.errors?.['minlength']) {
+          <span>
+            Пароль должен быть не менее {{ form.get('password')?.errors?.['minlength']?.['requiredLength'] }} символов
+            (сейчас {{ form.get('password')?.errors?.['minlength']?.['actualLength'] }}).
+          </span>
+        }
+      </div>
+    }
+  </div>
+
+  <button type="submit" class="btn btn-primary w-100 mb-3" [disabled]="form.invalid">
+    Войти
+  </button>
+
+  <p class="text-center text-muted mb-0">
+    Нет аккаунта? <a routerLink="/registration" class="text-decoration-none">Зарегистрироваться</a>
+  </p>
+</form>
